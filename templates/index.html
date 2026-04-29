@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="nav-container">
+            <h1>🎓 Student Information System</h1>
+            <a href="{{ url_for('add') }}" class="btn-add">+ Add Student</a>
+        </div>
+    </div>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="content-header">
+            <h2>All Students</h2>
+            <p class="student-count">Total Students: {{ students|length }}</p>
+        </div>
+
+        {% if students %}
+            <div class="table-container">
+                <table class="student-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Grade</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td>{{ student.StudentID }}</td>
+                            <td><strong>{{ student.Name }}</strong></td>
+                            <td>{{ student.Age }}</td>
+                            <td>
+                                <span class="grade-badge grade-{{ student.Grade }}">
+                                    {{ student.Grade }}
+                                </span>
+                            </td>
+                            <td>{{ student.Email }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">📚</div>
+                <h3>No students registered yet!</h3>
+                <p>Click "Add Student" to register your first student.</p>
+                <a href="{{ url_for('add') }}" class="btn-primary">Add First Student</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+ 
